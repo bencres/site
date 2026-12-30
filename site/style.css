@@ -179,13 +179,8 @@ main { margin-top: 30px; }
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px;
   margin: 0 0 12px; font-size: 22px; font-weight: 700; letter-spacing: 0.005em;
 }
-.room-block h2 .room { font: 500 19px/1 'Caveat', 'Caveat Fallback', cursive; color: var(--faint); transform: rotate(-2deg) translateY(-1px); }
 .room-block h2 small { flex-basis: 100%; font-size: 14px; font-weight: 400; font-style: italic; color: var(--faint); margin-top: -2px; }
 .room-block h2 .wash { left: -30px; top: -14px; width: 150px; height: 64px; }
-/* a line under a heading in another hand, as if pencilled in the margin (Now has Gandalf's) */
-.room-block .motto { margin: -6px 0 14px; font: 500 18px/1.2 'Caveat', 'Caveat Fallback', cursive; color: var(--faint); transform: rotate(-0.6deg); transform-origin: left; }
-.room-block .motto .by { white-space: nowrap; }
-.room-block .motto .by::before { content: '— '; }
 
 
 /* lists, with little round brass knobs for bullets */
@@ -255,8 +250,7 @@ main { margin-top: 30px; }
   /* in Work, each date on its own line under the role, rather than wherever it wraps */
   #work + .knobs .when { display: block; margin-top: -1px; font-size: 14px; line-height: 1.4; }
 }
-/* narrow phones: the boards carry just the room, so they stop short of the door
-   (the room's name is still there, beside each heading) */
+/* narrow phones: the boards carry just the section's title, so they stop short of the door */
 @media (max-width: 460px) {
   .arm small { display: none; }
   .arm.r, .arm.l { padding: 0 22px 0 17px; }

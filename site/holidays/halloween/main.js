@@ -8,17 +8,14 @@ const when = () => whenAt(params);
 const $ = (s) => document.querySelector(s);
 
 // ---------- the page dressed for Mordor (it's the same page as every other day's): the
-// rooms and the signpost's arms are Mordor's places, the letter goes by fell beast, and
+// signpost's arms point to Mordor's places, the letter goes by fell beast, and
 // the footer is Shelob's lair
 $('#hill').setAttribute('aria-label', 'Barad-dûr in watercolor: the Dark Tower with the lidless Eye burning at its top, Orodruin smoking across the plain of Gorgoroth, and an orc waymark at the verge.');
 document.head.append(h('meta', { name: 'theme-color', content: '#2a1f1c' }));
-const PLACES = { now: 'the Sammath Naur', work: 'Barad-dûr', projects: 'the pits of Udûn', writing: 'Minas Morgul', elsewhere: ['Ithilien', 'over in Ithilien'], callers: 'by fell beast' };
+const PLACES = { now: 'the Sammath Naur', work: 'Barad-dûr', projects: 'the pits of Udûn', writing: 'Minas Morgul', elsewhere: 'Ithilien', callers: 'by fell beast' };
 for (const [id, place] of Object.entries(PLACES)) {
-  const [arm, room] = [].concat(place);
   const a = document.querySelector(`#signpost a[href="#${id}"] small`);
-  if (a) a.textContent = arm;
-  const r = document.querySelector(`#${id} .room`);
-  if (r) r.textContent = room || arm;
+  if (a) a.textContent = place;
 }
 $('#signpost a[href="#elsewhere"]').title = '“There is another way. Dark it is, and difficult to find, and secret.”';
 $('.addr .via').textContent = 'by fell beast';
