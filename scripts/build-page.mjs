@@ -21,24 +21,23 @@ const prose = (s) => esc(s).replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, (_, tex
 const DOOR_STEP = '“It’s a dangerous business, Frodo, going out your door.”';
 const mark = (cls, svg = '') => `<span class="mark ${cls}" aria-hidden="true">${svg}</span>`;
 
-// the rooms of the house, in the order the signpost points to them. `room` is the small
-// lettering on its arm; `react` (what stirs on the hill when you turn the arm) lives in
-// main.js, keyed by id
+// the rooms of the house, in the order the signpost points to them. `react` (what
+// stirs on the hill when you turn the arm) lives in main.js, keyed by id
 const ROOMS = [
-  { id: 'now', title: 'Now', room: 'by the fire', items: c.now.items.map(prose) },
-  { id: 'work', title: 'Work', room: 'the study', mark: mark('m-blot', splotch({ seed: 5, dir: 2.5 })),
+  { id: 'now', title: 'Now', items: c.now.items.map(prose) },
+  { id: 'work', title: 'Work', mark: mark('m-blot', splotch({ seed: 5, dir: 2.5 })),
     // the places I've worked, named but not linked
     items: c.work.map((w) => `<strong>${esc(w.name)}</strong>, ${esc(w.role)} <span class="when">${esc(w.when)}</span>`) },
-  { id: 'projects', title: 'Projects', room: 'the workshop', mark: mark('m-drip'), items: c.projects.map((p) => `${p.url && p.url !== '#' ? a(p.url, p.name, ' target="_blank" rel="noopener"') : `<strong>${esc(p.name)}</strong>`}: ${esc(p.blurb)}`) },
-  { id: 'writing', title: 'Writing', room: 'the bookshelves', mark: mark('m-hatch', hatch({ seed: 4, n: 5, cross: true })),
+  { id: 'projects', title: 'Projects', mark: mark('m-drip'), items: c.projects.map((p) => `${p.url && p.url !== '#' ? a(p.url, p.name, ' target="_blank" rel="noopener"') : `<strong>${esc(p.name)}</strong>`}: ${esc(p.blurb)}`) },
+  { id: 'writing', title: 'Writing', mark: mark('m-hatch', hatch({ seed: 4, n: 5, cross: true })),
     items: c.writing.map((w) => `${a(w.url, w.title)}${w.starred ? '<span class="star" title="A favorite"> ✦</span>' : ''} <span class="when">${esc(w.date)}</span>`) },
-  { id: 'elsewhere', title: 'Elsewhere', room: 'yonder', inline: true, mark: mark('m-spatter', splotch({ seed: 12, dir: -0.5, size: 0.6, spatter: 10 })),
+  { id: 'elsewhere', title: 'Elsewhere', inline: true, mark: mark('m-spatter', splotch({ seed: 12, dir: -0.5, size: 0.6, spatter: 10 })),
     items: c.elsewhere.map((l, i) => `<a href="${esc(l.url)}" class="badge" target="_blank" rel="me noopener" title="${esc(DOOR_STEP)}"><span class="mark-icon">${icon({ kind: l.name.toLowerCase(), seed: 61 + i * 13 })}</span><span class="label">${esc(l.name)}</span></a>`) },
 ];
 // the signpost: an arm for each room (Elsewhere points back over the hill), and one for the post
 const ARMS = [
-  ...ROOMS.map((rm) => ({ id: rm.id, title: rm.title, sub: rm.room, dir: rm.id === 'elsewhere' ? 'l' : 'r', hint: rm.id === 'elsewhere' ? DOOR_STEP : null })),
-  { id: 'callers', title: 'Post', sub: 'at the gate', dir: 'r' },
+  ...ROOMS.map((rm) => ({ id: rm.id, title: rm.title, dir: rm.id === 'elsewhere' ? 'l' : 'r', hint: rm.id === 'elsewhere' ? DOOR_STEP : null })),
+  { id: 'callers', title: 'Post', dir: 'r' },
 ];
 const TILT = [-2.2, 1.6, -1.1, 2.2, -2.6, 5.5];
 
@@ -55,7 +54,7 @@ ${rm.items.map((it) => `<li>${it}</li>`).join('\n')}
 </ul></section>`).join('\n'),
   signpost: [
     `<span class="upright" aria-hidden="true">${upright({ w: 26, h: 262, seed: 7 })}</span>`,
-    ...ARMS.map((arm, i) => `<a href="#${arm.id}" class="arm ${arm.dir}" style="--i:${i}; --tilt:${TILT[i]}deg"${arm.hint ? ` title="${esc(arm.hint)}"` : ''}><b>${esc(arm.title)}</b> <small>${esc(arm.sub)}</small></a>`),
+    ...ARMS.map((arm, i) => `<a href="#${arm.id}" class="arm ${arm.dir}" style="--i:${i}; --tilt:${TILT[i]}deg"${arm.hint ? ` title="${esc(arm.hint)}"` : ''}><b>${esc(arm.title)}</b></a>`),
   ].join('\n'),
   flick: mark('m-flick', flick({ seed: 9 })),
   post: a(`mailto:${c.email}`, c.email, ' id="post"'),

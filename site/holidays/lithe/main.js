@@ -42,7 +42,7 @@ const post = $('#post');
 
 // ---------- the signpost at the verge: an arm for each room, and one for the post.
 // Turning an arm stirs something on the hill:
-// (at Lithe, Now "by the fire" is the bonfire on the hilltop, and it flares up)
+// (at Lithe, Now is the bonfire on the hilltop, and it flares up)
 const REACT = { now: 'flare', work: 'glint', projects: 'shine', writing: 'rustle', elsewhere: 'gust', callers: 'post' };
 // on a phone the post stands at the left edge of the painting, and on narrow screens there's
 // no room left of the post, so every arm points right

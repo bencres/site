@@ -87,7 +87,7 @@ a:focus-visible { outline: 2px dashed var(--link); outline-offset: 3px; border-r
 /* coming back: the finished painting and its arms are simply there, as you left them */
 .known .hill.stilled:not(.live) .still { transition: none; }
 .known .planted .arm { animation: none; }
-.known .planted .arm .o, .known .planted .arm .soak, .known .planted .arm b, .known .planted .arm small, .known .planted .upright .o, .known .planted .upright .soak { transition: none; }
+.known .planted .arm .o, .known .planted .arm .soak, .known .planted .arm b, .known .planted .upright .o, .known .planted .upright .soak { transition: none; }
 .hill.stilled.live .still { opacity: 0; transition-duration: 0.6s; }
 .sign {
   margin: -6px 0 0 calc(90px + 4%);
@@ -102,7 +102,7 @@ a:focus-visible { outline: 2px dashed var(--link); outline-offset: 3px; border-r
 .signpost { --u: calc(100cqw / 900); position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 900 / 400; pointer-events: none; }
 .upright { display: none; }
 .arm {
-  position: absolute; display: flex; align-items: baseline; gap: 0.32em; white-space: nowrap;
+  position: absolute; display: flex; align-items: baseline; white-space: nowrap;
   height: calc(var(--u) * 34); top: calc(var(--u) * (122 + var(--i) * 42));
   font: 700 calc(var(--u) * 25) / calc(var(--u) * 34) 'Caveat', 'Caveat Fallback', cursive; color: #33281f; text-decoration: none;
   pointer-events: auto; isolation: isolate;
@@ -110,7 +110,6 @@ a:focus-visible { outline: 2px dashed var(--link); outline-offset: 3px; border-r
   transition: transform 0.9s cubic-bezier(0.3, 2.2, 0.45, 0.8);
 }
 .arm b { font-weight: 700; }
-.arm small { font: 500 calc(var(--u) * 18.5) / 1 'Caveat', 'Caveat Fallback', cursive; color: #6e5f50; }
 .arm .paint { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; overflow: visible; }
 .arm.r { left: calc(var(--u) * 157); padding: 0 calc(var(--u) * 36) 0 calc(var(--u) * 24); transform-origin: calc(var(--u) * 11) 50%; }
 .arm.l { right: calc(100% - var(--u) * 171); padding: 0 calc(var(--u) * 24) 0 calc(var(--u) * 36); transform-origin: calc(100% - var(--u) * 11) 50%; }
@@ -123,8 +122,8 @@ a:focus-visible { outline: 2px dashed var(--link); outline-offset: 3px; border-r
 .planted .arm .o { stroke-dashoffset: 0; transition: stroke-dashoffset 0.7s cubic-bezier(0.45, 0.05, 0.25, 1) calc(var(--i) * 0.11s + 0.1s); }
 .arm .soak { opacity: 0; }
 .planted .arm .soak { opacity: 1; transition: opacity 1.2s ease calc(var(--i) * 0.11s + 0.45s); }
-.arm b, .arm small { position: relative; opacity: 0; }
-.planted .arm b, .planted .arm small { opacity: 1; transition: opacity 0.5s ease calc(var(--i) * 0.11s + 0.6s); }
+.arm b { position: relative; opacity: 0; }
+.planted .arm b { opacity: 1; transition: opacity 0.5s ease calc(var(--i) * 0.11s + 0.6s); }
 .arm.settled { animation: none; }
 /* the ink boils, three re-traced cels at the hill's own pace, but only on the arm
    you're touching: each swap repaints a blurred stroke, and doing that on every
@@ -244,15 +243,13 @@ main { margin-top: 30px; }
     top: auto; bottom: calc(20px + (5 - var(--i)) * 35px); height: 30px;
     font-size: 19px; line-height: 30px; animation-delay: calc(0.5s + var(--i) * 0.11s);
   }
-  .arm small { font-size: 14px; }
   .arm.r, .arm.l { left: 23px; right: auto; padding: 0 26px 0 19px; transform-origin: 10px 50%; }
   .sign { font-size: 19px; margin: 6px 0 0 4px; }
   /* in Work, each date on its own line under the role, rather than wherever it wraps */
   #work + .knobs .when { display: block; margin-top: -1px; font-size: 14px; line-height: 1.4; }
 }
-/* narrow phones: the boards carry just the section's title, so they stop short of the door */
+/* narrow phones: shorter boards, so they stop short of the door */
 @media (max-width: 460px) {
-  .arm small { display: none; }
   .arm.r, .arm.l { padding: 0 22px 0 17px; }
 }
 @media (max-width: 380px) {
@@ -269,7 +266,7 @@ main { margin-top: 30px; }
   .paint .cel, .arm:hover .paint .cel, .arm:focus-visible .paint .cel { animation: none; }
   .arm:hover .paint .c0, .arm:focus-visible .paint .c0 { visibility: visible; }
   .paint .c0 { visibility: visible; }
-  .arm, .arm .soak, .arm b, .arm small, .mark { opacity: 1; }
+  .arm, .arm .soak, .arm b, .mark { opacity: 1; }
   .arm .o, .upright .o { stroke-dashoffset: 0; }
   .m-drip { transform: none; }
 }
